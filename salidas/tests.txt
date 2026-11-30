@@ -1,0 +1,19 @@
+test_combinaciones_y_orden (tests.test_uniplan.TestCasoMini.test_combinaciones_y_orden) ... ok
+test_imposible (tests.test_uniplan.TestCasoMini.test_imposible) ... ok
+test_curso_fijado (tests.test_uniplan.TestCatalogoDemo.test_curso_fijado) ... ok
+test_grafo_simetrico (tests.test_uniplan.TestCatalogoDemo.test_grafo_simetrico) ... ok
+test_igual_que_fuerza_bruta (tests.test_uniplan.TestCatalogoDemo.test_igual_que_fuerza_bruta) ... ok
+test_modo_voraz_corta (tests.test_uniplan.TestCatalogoDemo.test_modo_voraz_corta) ... ok
+test_obligatorios_siempre_presentes (tests.test_uniplan.TestCatalogoDemo.test_obligatorios_siempre_presentes) ... ok
+test_orden_voraz_no_cambia_el_conjunto (tests.test_uniplan.TestCatalogoDemo.test_orden_voraz_no_cambia_el_conjunto) ... ok
+test_resultados_validos (tests.test_uniplan.TestCatalogoDemo.test_resultados_validos) ... ok
+test_bloque_contenido (tests.test_uniplan.TestConflictos.test_bloque_contenido) ... ok
+test_borde_exacto_no_cruza (tests.test_uniplan.TestConflictos.test_borde_exacto_no_cruza) ... ok
+test_distinto_dia_no_cruza (tests.test_uniplan.TestConflictos.test_distinto_dia_no_cruza) ... ok
+test_secciones_multiples_bloques (tests.test_uniplan.TestConflictos.test_secciones_multiples_bloques) ... ok
+test_solapamiento (tests.test_uniplan.TestConflictos.test_solapamiento) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.154s
+
+OK

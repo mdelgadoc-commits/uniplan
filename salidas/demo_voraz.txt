@@ -1,0 +1,44 @@
+Catálogo: 8 cursos, 21 secciones
+Grafo de compatibilidad: 183 aristas de 192 pares evaluados
+
+Modo: voraz (corte temprano)
+Combinaciones válidas: 50 | nodos DFS: 167 | podas por cruce: 26 | podas por créditos: 63 | tiempo: 0.6 ms
+
+=== Alternativa 1 ===
+Secciones : ALG201-A, COM101-A, FIS101-B, ING101-C, MAT101-A, PRG101-A
+Créditos  : 18   Días: Lun/Mar/Mié/Jue (4)   Huecos: 4.0 h (2)   Entrada/Salida: 08:00-16:00
+Puntaje   : 8.00
+        Lun     Mar     Mié     Jue   
+      --------------------------------
+08:00  MAT101  PRG101  MAT101  PRG101 
+09:00  MAT101  PRG101  MAT101  PRG101 
+10:00    .     ALG201    .     ALG201 
+11:00    .     ALG201    .     ALG201 
+12:00    .       .     COM101  ING101 
+13:00    .       .     COM101  ING101 
+14:00    .     FIS101    .     FIS101 
+15:00    .     FIS101    .       .    
+16:00    .       .       .       .    
+17:00    .       .       .       .    
+18:00    .       .       .       .    
+
+=== Alternativa 2 ===
+Secciones : COM101-B, DEP101-A, EST101-A, FIS101-B, MAT101-A, PRG101-A
+Créditos  : 17   Días: Lun/Mar/Mié/Jue/Vie (5)   Huecos: 4.0 h (2)   Entrada/Salida: 08:00-16:00
+Puntaje   : 4.00
+
+=== Alternativa 3 ===
+Secciones : ALG201-A, COM101-B, DEP101-A, FIS101-B, MAT101-A, PRG101-A
+Créditos  : 17   Días: Lun/Mar/Mié/Jue/Vie (5)   Huecos: 4.0 h (2)   Entrada/Salida: 08:00-16:00
+Puntaje   : 4.00
+
+=== Alternativa 4 ===
+Secciones : COM101-A, EST101-A, FIS101-B, ING101-B, MAT101-A, PRG101-A
+Créditos  : 18   Días: Lun/Mar/Mié/Jue (4)   Huecos: 6.0 h (3)   Entrada/Salida: 08:00-18:00
+Puntaje   : 3.00
+
+=== Alternativa 5 ===
+Secciones : COM101-A, EST101-A, FIS101-B, MAT101-A, PRG101-A
+Créditos  : 16   Días: Lun/Mar/Mié/Jue (4)   Huecos: 6.0 h (3)   Entrada/Salida: 08:00-16:00
+Puntaje   : 3.00
+

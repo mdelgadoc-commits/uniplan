@@ -1,0 +1,15 @@
+{
+  "cred_min": 14,
+  "cred_max": 18,
+  "k": 5,
+  "cursos_fijados": [],
+  "hora_ini": "08:00",
+  "hora_fin": "16:00",
+  "dias_pref": [
+    "Lun",
+    "Mar",
+    "Mié",
+    "Jue"
+  ],
+  "tolerancia_hueco": 15
+}

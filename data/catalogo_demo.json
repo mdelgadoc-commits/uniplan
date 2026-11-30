@@ -1,0 +1,359 @@
+{
+  "cursos": [
+    {
+      "id": "MAT101",
+      "nombre": "Cálculo I",
+      "creditos": 4,
+      "obligatorio": true,
+      "secciones": [
+        {
+          "id": "MAT101-A",
+          "docente": "",
+          "bloques": [
+            [
+              "Lun",
+              "08:00",
+              "10:00"
+            ],
+            [
+              "Mié",
+              "08:00",
+              "10:00"
+            ]
+          ]
+        },
+        {
+          "id": "MAT101-B",
+          "docente": "",
+          "bloques": [
+            [
+              "Mar",
+              "10:00",
+              "12:00"
+            ],
+            [
+              "Jue",
+              "10:00",
+              "12:00"
+            ]
+          ]
+        },
+        {
+          "id": "MAT101-C",
+          "docente": "",
+          "bloques": [
+            [
+              "Lun",
+              "14:00",
+              "16:00"
+            ],
+            [
+              "Mié",
+              "14:00",
+              "16:00"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PRG101",
+      "nombre": "Programación I",
+      "creditos": 4,
+      "obligatorio": true,
+      "secciones": [
+        {
+          "id": "PRG101-A",
+          "docente": "",
+          "bloques": [
+            [
+              "Mar",
+              "08:00",
+              "10:00"
+            ],
+            [
+              "Jue",
+              "08:00",
+              "10:00"
+            ]
+          ]
+        },
+        {
+          "id": "PRG101-B",
+          "docente": "",
+          "bloques": [
+            [
+              "Lun",
+              "10:00",
+              "12:00"
+            ],
+            [
+              "Mié",
+              "10:00",
+              "12:00"
+            ]
+          ]
+        },
+        {
+          "id": "PRG101-C",
+          "docente": "",
+          "bloques": [
+            [
+              "Vie",
+              "08:00",
+              "12:00"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FIS101",
+      "nombre": "Física I",
+      "creditos": 3,
+      "obligatorio": true,
+      "secciones": [
+        {
+          "id": "FIS101-A",
+          "docente": "",
+          "bloques": [
+            [
+              "Lun",
+              "10:00",
+              "12:00"
+            ],
+            [
+              "Vie",
+              "10:00",
+              "11:00"
+            ]
+          ]
+        },
+        {
+          "id": "FIS101-B",
+          "docente": "",
+          "bloques": [
+            [
+              "Mar",
+              "14:00",
+              "16:00"
+            ],
+            [
+              "Jue",
+              "14:00",
+              "15:00"
+            ]
+          ]
+        },
+        {
+          "id": "FIS101-C",
+          "docente": "",
+          "bloques": [
+            [
+              "Mié",
+              "16:00",
+              "18:00"
+            ],
+            [
+              "Vie",
+              "14:00",
+              "15:00"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "COM101",
+      "nombre": "Comunicación",
+      "creditos": 2,
+      "secciones": [
+        {
+          "id": "COM101-A",
+          "docente": "",
+          "bloques": [
+            [
+              "Mié",
+              "12:00",
+              "14:00"
+            ]
+          ]
+        },
+        {
+          "id": "COM101-B",
+          "docente": "",
+          "bloques": [
+            [
+              "Vie",
+              "14:00",
+              "16:00"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ING101",
+      "nombre": "Inglés I",
+      "creditos": 2,
+      "secciones": [
+        {
+          "id": "ING101-A",
+          "docente": "",
+          "bloques": [
+            [
+              "Lun",
+              "12:00",
+              "14:00"
+            ]
+          ]
+        },
+        {
+          "id": "ING101-B",
+          "docente": "",
+          "bloques": [
+            [
+              "Mar",
+              "16:00",
+              "18:00"
+            ]
+          ]
+        },
+        {
+          "id": "ING101-C",
+          "docente": "",
+          "bloques": [
+            [
+              "Jue",
+              "12:00",
+              "14:00"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EST101",
+      "nombre": "Estadística",
+      "creditos": 3,
+      "secciones": [
+        {
+          "id": "EST101-A",
+          "docente": "",
+          "bloques": [
+            [
+              "Mar",
+              "12:00",
+              "14:00"
+            ],
+            [
+              "Jue",
+              "12:00",
+              "14:00"
+            ]
+          ]
+        },
+        {
+          "id": "EST101-B",
+          "docente": "",
+          "bloques": [
+            [
+              "Lun",
+              "14:00",
+              "16:00"
+            ],
+            [
+              "Mié",
+              "14:00",
+              "16:00"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ALG201",
+      "nombre": "Álgebra Lineal",
+      "creditos": 3,
+      "secciones": [
+        {
+          "id": "ALG201-A",
+          "docente": "",
+          "bloques": [
+            [
+              "Mar",
+              "10:00",
+              "12:00"
+            ],
+            [
+              "Jue",
+              "10:00",
+              "12:00"
+            ]
+          ]
+        },
+        {
+          "id": "ALG201-B",
+          "docente": "",
+          "bloques": [
+            [
+              "Lun",
+              "08:00",
+              "10:00"
+            ],
+            [
+              "Mié",
+              "08:00",
+              "10:00"
+            ]
+          ]
+        },
+        {
+          "id": "ALG201-C",
+          "docente": "",
+          "bloques": [
+            [
+              "Mar",
+              "16:00",
+              "18:00"
+            ],
+            [
+              "Jue",
+              "16:00",
+              "18:00"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEP101",
+      "nombre": "Deporte",
+      "creditos": 1,
+      "secciones": [
+        {
+          "id": "DEP101-A",
+          "docente": "",
+          "bloques": [
+            [
+              "Vie",
+              "12:00",
+              "14:00"
+            ]
+          ]
+        },
+        {
+          "id": "DEP101-B",
+          "docente": "",
+          "bloques": [
+            [
+              "Mié",
+              "16:00",
+              "18:00"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
