@@ -1,0 +1,40 @@
+== Escenario B (matrícula realista): n=[6, 8, 10, 14, 18, 22, 26, 30], 3 semillas, 2 repeticiones ==
+  n= 6 semilla=1: válidas=   594 dfs=     7.8 ms bfs=     8.5 ms voraz=  0.26 ms bf=21 ms
+  n= 6 semilla=2: válidas=   779 dfs=     8.8 ms bfs=     7.6 ms voraz=  0.20 ms bf=18 ms
+  n= 6 semilla=3: válidas=   323 dfs=     3.2 ms bfs=     3.2 ms voraz=  0.17 ms bf=12 ms
+  n= 8 semilla=1: válidas=  2214 dfs=    24.6 ms bfs=    23.8 ms voraz=  0.37 ms bf=200 ms
+  n= 8 semilla=2: válidas=  3084 dfs=    35.2 ms bfs=    39.8 ms voraz=  0.45 ms bf=274 ms
+  n= 8 semilla=3: válidas=   959 dfs=    10.7 ms bfs=    10.3 ms voraz=  0.23 ms bf=180 ms
+  n=10 semilla=1: válidas=  4814 dfs=    69.4 ms bfs=    61.1 ms voraz=  1.64 ms 
+  n=10 semilla=2: válidas=  9240 dfs=   128.4 ms bfs=   143.5 ms voraz=  0.41 ms 
+  n=10 semilla=3: válidas=  3349 dfs=    39.3 ms bfs=    40.5 ms voraz=  0.40 ms 
+  n=14 semilla=1: válidas= 18946 dfs=   290.6 ms bfs=   273.1 ms voraz=  0.75 ms 
+  n=14 semilla=2: válidas= 30431 dfs=   447.4 ms bfs=   452.2 ms voraz=  0.70 ms 
+  n=14 semilla=3: válidas=  7701 dfs=   114.7 ms bfs=   111.2 ms voraz=  0.58 ms 
+  n=18 semilla=1: válidas= 44017 dfs=   787.7 ms bfs=   778.5 ms voraz=  1.03 ms 
+  n=18 semilla=2: válidas= 80757 dfs=  1340.1 ms bfs=  1446.6 ms voraz=  0.88 ms 
+  n=18 semilla=3: válidas= 22169 dfs=   370.2 ms bfs=   369.6 ms voraz=  0.87 ms 
+  n=22 semilla=1: válidas= 88547 dfs=  1704.0 ms bfs=  1863.0 ms voraz=  1.23 ms 
+  n=22 semilla=2: válidas=153991 dfs=  3018.5 ms bfs=  3327.0 ms voraz=  1.05 ms 
+  n=22 semilla=3: válidas= 44704 dfs=   791.4 ms bfs=   832.2 ms voraz=  1.00 ms 
+  n=26 semilla=1: válidas=151484 dfs=  3075.0 ms bfs=  3696.9 ms voraz=  1.42 ms 
+  n=26 semilla=2: válidas=266056 dfs=  5695.7 ms bfs=  6689.3 ms voraz=  1.26 ms 
+  n=26 semilla=3: válidas= 80444 dfs=  1595.0 ms bfs=  1745.7 ms voraz=  1.18 ms 
+  n=30 semilla=1: válidas=236710 dfs=  5448.0 ms bfs=  6601.8 ms voraz=  1.60 ms 
+  n=30 semilla=2: válidas=450527 dfs= 10181.1 ms bfs= 12814.1 ms voraz=  1.47 ms 
+  n=30 semilla=3: válidas=135958 dfs=  2907.3 ms bfs=  3449.5 ms voraz=  1.59 ms 
+
+Verificación: DFS, BFS y fuerza bruta (donde se corrió) devolvieron las mismas soluciones en todas las instancias.
+
+  n inst.       espacio   FB (ms)  DFS (ms)  BFS (ms) Voraz (ms)  nodos DFS frontera BFS éxito voraz  % óptimo
+  6     3         8,000      18.1       7.8       7.6       0.20      1,015          628        100%     82.0%
+  8     3       200,000     199.8      24.6      23.8       0.37      4,690        2,470        100%     84.1%
+ 10     3     5,000,000         -      69.4      61.1       0.41     13,743        5,525        100%     76.4%
+ 14     3 3,125,000,000         -     290.6     273.1       0.70     79,127       24,954        100%     82.1%
+ 18     3 1,953,125,000,000         -     787.7     778.5       0.88    257,770       58,290        100%     82.8%
+ 22     3 1,220,703,125,000,000         -    1704.0    1863.0       1.05    642,914      114,578        100%     80.7%
+ 26     3 762,939,453,125,000,000         -    3075.0    3696.9       1.26  1,326,821      212,849        100%     80.7%
+ 30     3 476,837,158,203,125,000,000         -    5448.0    6601.8       1.59  2,426,915      354,541        100%     87.8%
+
+Ajuste de los nodos del DFS: potencia n^4.84 (R²=0.999) vs exponencial 1.37^n (R²=0.943)
+

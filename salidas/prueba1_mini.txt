@@ -1,0 +1,13 @@
+Combinaciones válidas: 3 | nodos DFS: 8 | podas por cruce: 3
+--- Alternativa 1 ---
+Secciones : A2, B2, C1
+Créditos  : 8   Días: Lun (1)   Huecos: 1.0 h (1)   Entrada/Salida: 08:00-14:00
+Puntaje   : 5.50
+--- Alternativa 2 ---
+Secciones : A2, B2
+Créditos  : 6   Días: Lun (1)   Huecos: 0.0 h (0)   Entrada/Salida: 10:00-14:00
+Puntaje   : 5.00
+--- Alternativa 3 ---
+Secciones : A1, B2
+Créditos  : 6   Días: Lun (1)   Huecos: 2.0 h (1)   Entrada/Salida: 08:00-14:00
+Puntaje   : 2.00
