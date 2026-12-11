@@ -1,0 +1,50 @@
+== Escenario A (carga proporcional): n=[4, 6, 8, 10, 12, 14, 16], 5 semillas, 3 repeticiones ==
+  n= 4 semilla=1: válidas=   202 dfs=     1.5 ms bfs=     1.5 ms voraz=  0.15 ms bf=2 ms
+  n= 4 semilla=2: válidas=   263 dfs=     2.0 ms bfs=     2.0 ms voraz=  0.17 ms bf=2 ms
+  n= 4 semilla=3: válidas=   164 dfs=     1.3 ms bfs=     1.2 ms voraz=  0.15 ms bf=2 ms
+  n= 4 semilla=4: válidas=   250 dfs=     1.9 ms bfs=     1.9 ms voraz=  0.15 ms bf=2 ms
+  n= 4 semilla=5: válidas=   215 dfs=     1.7 ms bfs=     1.6 ms voraz=  0.16 ms bf=2 ms
+  n= 6 semilla=1: válidas=  1058 dfs=    10.0 ms bfs=     9.6 ms voraz=  0.28 ms bf=27 ms
+  n= 6 semilla=2: válidas=  1271 dfs=    11.9 ms bfs=    11.6 ms voraz=  0.31 ms bf=25 ms
+  n= 6 semilla=3: válidas=   675 dfs=     6.3 ms bfs=     6.0 ms voraz=  0.20 ms bf=18 ms
+  n= 6 semilla=4: válidas=   879 dfs=     8.4 ms bfs=     8.1 ms voraz=  0.21 ms bf=21 ms
+  n= 6 semilla=5: válidas=  1025 dfs=     9.6 ms bfs=     9.1 ms voraz=  0.23 ms bf=22 ms
+  n= 8 semilla=1: válidas=  4734 dfs=    50.2 ms bfs=    49.4 ms voraz=  0.54 ms bf=413 ms
+  n= 8 semilla=2: válidas=  6218 dfs=    65.8 ms bfs=    69.0 ms voraz=  0.54 ms bf=461 ms
+  n= 8 semilla=3: válidas=  2341 dfs=    25.0 ms bfs=    24.2 ms voraz=  0.35 ms bf=376 ms
+  n= 8 semilla=4: válidas=  2257 dfs=    30.8 ms bfs=    24.1 ms voraz=  0.28 ms bf=381 ms
+  n= 8 semilla=5: válidas=  3427 dfs=    38.7 ms bfs=    37.5 ms voraz=  0.41 ms bf=454 ms
+  n=10 semilla=1: válidas=  5782 dfs=    73.5 ms bfs=    71.6 ms voraz=  0.56 ms 
+  n=10 semilla=2: válidas= 12778 dfs=   152.9 ms bfs=   154.9 ms voraz=  0.47 ms 
+  n=10 semilla=3: válidas=  3757 dfs=    44.8 ms bfs=    45.7 ms voraz=  0.40 ms 
+  n=10 semilla=4: válidas=  3731 dfs=    46.8 ms bfs=    45.7 ms voraz=  0.43 ms 
+  n=10 semilla=5: válidas=  5207 dfs=    65.6 ms bfs=    63.8 ms voraz=  0.51 ms 
+  n=12 semilla=1: válidas=  6633 dfs=    94.1 ms bfs=    90.4 ms voraz=  0.59 ms 
+  n=12 semilla=2: válidas= 11083 dfs=   163.3 ms bfs=   160.0 ms voraz=  0.49 ms 
+  n=12 semilla=3: válidas=  1965 dfs=    31.0 ms bfs=    29.4 ms voraz=  0.39 ms 
+  n=12 semilla=4: válidas=  4916 dfs=    69.4 ms bfs=    67.5 ms voraz=  0.35 ms 
+  n=12 semilla=5: válidas=  4689 dfs=    68.2 ms bfs=    65.9 ms voraz=  0.50 ms 
+  n=14 semilla=1: válidas=  9841 dfs=   169.0 ms bfs=   165.4 ms voraz=  0.75 ms 
+  n=14 semilla=2: válidas= 17118 dfs=   294.1 ms bfs=   303.2 ms voraz=  0.68 ms 
+  n=14 semilla=3: válidas=  1635 dfs=    37.5 ms bfs=    35.9 ms voraz=  0.50 ms 
+  n=14 semilla=4: válidas=  7750 dfs=   130.6 ms bfs=   140.4 ms voraz=  0.90 ms 
+  n=14 semilla=5: válidas=  7732 dfs=   155.4 ms bfs=   166.4 ms voraz=  0.71 ms 
+  n=16 semilla=1: válidas=  2840 dfs=    92.2 ms bfs=    80.9 ms voraz=  0.98 ms 
+  n=16 semilla=2: válidas= 11667 dfs=   221.3 ms bfs=   216.9 ms voraz=  0.58 ms 
+  n=16 semilla=3: válidas=   100 dfs=     8.9 ms bfs=     8.1 ms voraz=  0.39 ms 
+  n=16 semilla=4: válidas=  1394 dfs=    33.0 ms bfs=    30.9 ms voraz=  0.40 ms 
+  n=16 semilla=5: válidas=  1905 dfs=    41.6 ms bfs=    40.0 ms voraz=  0.04 ms 
+
+Verificación: DFS, BFS y fuerza bruta (donde se corrió) devolvieron las mismas soluciones en todas las instancias.
+
+  n inst.       espacio   FB (ms)  DFS (ms)  BFS (ms) Voraz (ms)  nodos DFS frontera BFS éxito voraz  % óptimo
+  4     5           500       2.1       1.7       1.6       0.15        304          219        100%     81.2%
+  6     5        10,000      22.0       9.6       9.1       0.23      1,646        1,040        100%     77.2%
+  8     5       250,000     412.6      38.7      37.5       0.41      7,225        3,619        100%     73.9%
+ 10     5     5,000,000         -      65.6      63.8       0.47     13,286        5,597        100%     75.6%
+ 12     5   100,000,000         -      69.4      67.5       0.49     14,841        5,533        100%     67.7%
+ 14     5 2,500,000,000         -     155.4     165.4       0.71     33,968       10,494        100%     62.1%
+ 16     5 50,000,000,000         -      41.6      40.0       0.40     12,789        3,016         40%     51.4%
+
+Ajuste de los nodos del DFS: potencia n^3.07 (R²=0.877) vs exponencial 1.38^n (R²=0.740)
+
