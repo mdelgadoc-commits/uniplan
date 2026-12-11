@@ -34,3 +34,63 @@ python benchmark.py                   # rendimiento
 ```
 Para usar tus propios datos, edita `data/catalogo_demo.json` y
 `data/preferencias_demo.json` (mismo formato).
+
+## API (integración con el front)
+
+```
+pip install -r requirements.txt
+python -m api.seed                      # datos de demo (una sola vez)
+uvicorn api.app:app --reload            # http://localhost:8000/docs
+```
+Cuentas de demo: `admin@uniplan.test` / `admin12345`, `alumno@uniplan.test` /
+`alumno12345`, `doc.mat101@uniplan.test` / `docente12345` (un docente por curso).
+**Solo para desarrollo.** En producción define `UNIPLAN_ADMIN_EMAIL` y
+`UNIPLAN_ADMIN_PASSWORD` antes de iniciar y no uses `api.seed`.
+Variables: `UNIPLAN_DB` (ruta de la BD), `UNIPLAN_CORS` (orígenes permitidos, separados por coma).
+
+### Flujo de negocio
+1. El **docente** declara su disponibilidad (`/api/disponibilidad`).
+2. El docente crea **secciones** dentro de esa disponibilidad y sin cruzarse con sus otras secciones (quedan en *borrador*).
+3. El **admin** las publica. El **alumno** solo ve las publicadas y genera horarios con ellas.
+
+### Permisos
+| Acción | admin | docente | alumno |
+|---|:-:|:-:|:-:|
+| Ver catálogo publicado y generar horarios | ✓ | ✓ | ✓ |
+| Usuarios y cursos (crear/borrar) | ✓ | ✗ | ✗ |
+| Disponibilidad (crear/borrar) | cualquiera | solo la suya | ✗ |
+| Crear sección | cualquiera | solo propias | ✗ |
+| Publicar sección | ✓ | ✗ | ✗ |
+| Borrar sección | cualquiera | propias en borrador | ✗ |
+| Borrar su propia cuenta (`DELETE /api/yo`) | ✓* | ✓** | ✓ |
+
+\* no el último admin. \** si no tiene secciones asignadas.
+
+### Reglas de borrado
+- Borrar un curso con secciones exige `?forzar=true` (borra también sus secciones y bloques).
+- No se puede borrar una disponibilidad de la que dependa una sección.
+- No se puede borrar a un docente con secciones asignadas, ni al último admin.
+- Al borrar una cuenta se eliminan sus sesiones y su disponibilidad.
+
+### Pruebas
+`python -m unittest discover -s tests -t .` (42 pruebas: 14 del motor, 7 de algoritmos y 21 de la API).
+
+## Algoritmos implementados (comparables entre sí)
+
+| Algoritmo | Archivo | Estrategia | Resultado |
+|---|---|---|---|
+| DFS + backtracking con orden voraz | `uniplan/search.py` → `MotorBusqueda.buscar()` | voraz (orden) + backtracking (poda) | todas las válidas, top-K |
+| BFS por niveles | `uniplan/search.py` → `MotorBusqueda.buscar_bfs()` | exploración por niveles + las mismas podas | mismas soluciones que el DFS, más memoria |
+| Voraz puro | `uniplan/voraz.py` → `voraz_puro()` | **voraz**: decisiones locales sin retroceso | 1 horario (puede fallar) |
+| Fuerza bruta (referencia) | `uniplan/fuerza_bruta.py` → `fuerza_bruta()` | sin estrategia: producto cartesiano | todas las válidas |
+
+```
+python main.py --algoritmo dfs|bfs|voraz-puro|fuerza-bruta
+python main.py --voraz 50                      # DFS con corte tras 50 válidas
+python benchmark.py                            # todo: escenarios A y B, corte y gráficas
+python benchmark.py --solo B                   # una parte (A, B, corte, graficas)
+python benchmark.py --rapido                   # versión corta para probar
+```
+Salidas del benchmark: `salidas/bench_*.json` (datos crudos), `salidas/benchmark_*.txt`
+(tablas) y `salidas/graficas/*.png`. El benchmark verifica en cada instancia que DFS,
+BFS y fuerza bruta devuelvan exactamente las mismas soluciones.

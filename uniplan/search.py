@@ -31,6 +31,7 @@ class Resultado:
     podas_creditos: int
     tiempo_s: float
     truncado: bool               # True si se cortó por límite
+    memoria_max: int = 0         # BFS: máximo de estados parciales guardados a la vez
 
 
 def clave_voraz(s: Seccion, p: Preferencias):
@@ -80,13 +81,7 @@ class MotorBusqueda:
             self.suf_oblig[i] = self.suf_oblig[i + 1] + (cr if self.oblig[i] else 0)
 
     # ------------------------------------------------------------------
-    def buscar(self, limite_validas: Optional[int] = None) -> Resultado:
-        """Explora el espacio de combinaciones.
-
-        limite_validas=None  -> exhaustivo: encuentra TODAS las válidas.
-        limite_validas=N     -> modo voraz: se detiene al hallar N válidas
-                                (heurística: las primeras suelen ser las mejores).
-        """
+    def _iniciar(self, limite_validas: Optional[int]) -> None:
         self._heap: list = []
         self._contador = itertools.count()
         self._validas = 0
@@ -96,12 +91,59 @@ class MotorBusqueda:
         self._detener = False
         self._truncado = False
         self._limite = limite_validas
-        t0 = time.perf_counter()
-        self._dfs(0, [], 0)
-        dt = time.perf_counter() - t0
+
+    def _cerrar(self, dt: float, memoria: int = 0) -> Resultado:
         top = [h for _, _, h in sorted(self._heap, key=lambda x: (-x[0], -x[1]))]
         return Resultado(top, self._validas, self._nodos, self._p_cruce,
-                         self._p_cred, dt, self._truncado)
+                         self._p_cred, dt, self._truncado, memoria)
+
+    def buscar(self, limite_validas: Optional[int] = None) -> Resultado:
+        """DFS con backtracking (profundidad primero).
+
+        limite_validas=None  -> exhaustivo: encuentra TODAS las válidas.
+        limite_validas=N     -> modo voraz: se detiene al hallar N válidas
+                                (heurística: las primeras suelen ser las mejores).
+        """
+        self._iniciar(limite_validas)
+        t0 = time.perf_counter()
+        self._dfs(0, [], 0)
+        return self._cerrar(time.perf_counter() - t0)
+
+    def buscar_bfs(self) -> Resultado:
+        """BFS por niveles: expande TODOS los estados parciales de un curso antes
+        de pasar al siguiente. Mismas podas y mismo resultado que el DFS, pero
+        guarda toda la frontera en memoria (por eso se mide memoria_max)."""
+        self._iniciar(None)
+        p, n = self.prefs, len(self.cursos)
+        t0 = time.perf_counter()
+        frontera = [((), 0)]                 # (secciones elegidas, créditos)
+        memoria = 1
+        for nivel in range(n + 1):
+            siguiente = []
+            for elegidas, cred in frontera:
+                self._nodos += 1
+                if self.max_nodos is not None and self._nodos > self.max_nodos:
+                    self._truncado = True
+                    return self._cerrar(time.perf_counter() - t0, memoria)
+                if cred + self.suf_oblig[nivel] > p.cred_max or \
+                   cred + self.suf_total[nivel] < p.cred_min:
+                    self._p_cred += 1
+                    continue
+                if nivel == n:               # estado completo
+                    if elegidas:
+                        self._registrar(list(elegidas), cred)
+                    continue
+                curso = self.cursos[nivel]
+                for sec in self.candidatas[nivel]:
+                    if not all(self.grafo.compatibles(sec.id, e.id) for e in elegidas):
+                        self._p_cruce += 1
+                        continue
+                    siguiente.append((elegidas + (sec,), cred + curso.creditos))
+                if not self.oblig[nivel]:
+                    siguiente.append((elegidas, cred))
+            memoria = max(memoria, len(siguiente))
+            frontera = siguiente
+        return self._cerrar(time.perf_counter() - t0, memoria)
 
     def _dfs(self, nivel: int, elegidas: List[Seccion], creditos: int) -> None:
         if self._detener:
