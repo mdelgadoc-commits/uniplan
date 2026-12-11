@@ -556,5 +556,11 @@
   "r2_potencia": 0.9988526466960516,
   "base_exponencial": 1.366683068952325,
   "r2_exponencial": 0.9426897620096447
+ },
+ "entorno": {
+  "python": "3.12.3",
+  "sistema": "Linux-6.18.44-fc-v1523-x86_64-with-glibc2.39",
+  "cpu": "Intel(R) Xeon(R) Processor",
+  "nucleos": 1
  }
 }

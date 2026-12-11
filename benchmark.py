@@ -73,6 +73,21 @@ def espacio(cursos):
     return e
 
 
+def entorno():
+    """Datos de la máquina donde se midió (se imprimen en el informe)."""
+    import platform
+    cpu = platform.processor()
+    try:
+        for linea in open("/proc/cpuinfo", encoding="utf-8"):
+            if linea.startswith("model name"):
+                cpu = linea.split(":", 1)[1].strip()
+                break
+    except OSError:
+        pass
+    return {"python": platform.python_version(), "sistema": platform.platform(),
+            "cpu": cpu or platform.machine(), "nucleos": os.cpu_count()}
+
+
 def medir(fn, reps):
     """Devuelve (mediana de tiempos en ms, último resultado)."""
     tiempos, ultimo = [], None
@@ -129,7 +144,7 @@ def exp_corte(n, semillas, limites, reps):
             for lim in limites:
                 ms, r = medir(lambda: MotorBusqueda(cursos, prefs, g, orden_voraz=orden)
                               .buscar(limite_validas=lim), reps)
-                res.append({"semilla": sem, "orden_voraz": orden, "limite": lim, "ms": ms,
+                res.append({"n": n, "semilla": sem, "orden_voraz": orden, "limite": lim, "ms": ms,
                             "ratio": r.horarios[0].puntaje / opt.horarios[0].puntaje if r.horarios else 0.0})
     return res
 
@@ -270,7 +285,7 @@ def correr_escenario(k, rapido):
     aj = ajustes(resumen)
     print(f"\nAjuste de los nodos del DFS: potencia n^{aj['exponente_potencia']:.2f} (R²={aj['r2_potencia']:.3f}) "
           f"vs exponencial {aj['base_exponencial']:.2f}^n (R²={aj['r2_exponencial']:.3f})")
-    return {"filas": filas, "resumen": resumen, "ajuste": aj}
+    return {"entorno": entorno(), "filas": filas, "resumen": resumen, "ajuste": aj}
 
 
 def correr_corte(rapido):

@@ -94,3 +94,13 @@ python benchmark.py --rapido                   # versión corta para probar
 Salidas del benchmark: `salidas/bench_*.json` (datos crudos), `salidas/benchmark_*.txt`
 (tablas) y `salidas/graficas/*.png`. El benchmark verifica en cada instancia que DFS,
 BFS y fuerza bruta devuelvan exactamente las mismas soluciones.
+
+## Documento técnico (PDF)
+El PDF se genera a partir de los resultados reales del benchmark; ningún número está escrito a mano.
+```
+python benchmark.py                      # en SU computadora (≈ 4 min); guarda salidas/bench_*.json y las gráficas
+# editar informe/datos_equipo.json       # integrantes, URL del repositorio, URL del video, fecha
+python informe/generar_informe.py        # crea informe/UniPlan_informe_tecnico.pdf
+```
+El generador también ejecuta las pruebas unitarias y se detiene si alguna falla. Las fuentes (DejaVu) van en
+`informe/fuentes/` para que funcione igual en Windows, Linux y macOS. Requiere `reportlab`, `numpy` y `pillow`.
